@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEDI</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+}
+
+header {
+  background: #6b8f71;
+  color: white;
+  padding: 15px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.screen {
+  display: none;
+  padding: 15px;
+}
+
+.screen.active {
+  display: block;
+}
+
+button {
+  background: #6b8f71;
+  color: white;
+  border: none;
+  padding: 12px;
+  width: 100%;
+  font-size: 16px;
+  border-radius: 6px;
+  margin-top: 10px;
+}
+
+.card {
+  background: white;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+.back {
+  background: #cccccc;
+  color: black;
+}
+</style>
+</head>
+
+<body>
+
+<header>VEDI</header>
+
+<div id="login" class="screen active">
+  <p>Vedere e chattare senza spam</p>
+  <button onclick="goFeed()">Entra</button>
+</div>
+
+<div id="feed" class="screen">
+  <div class="card">
+    <p>Contenuto di esempio</p>
+    <div class="actions">
+      <span>Visto</span>
+      <span onclick="goChat()">Chat</span>
+      <span onclick="report()">Segnala</span>
+    </div>
+  </div>
+  <button class="back" onclick="goLogin()">Indietro</button>
+</div>
+
+<div id="chat" class="screen">
+  <div class="card" id="messages">
+    <p><i>Nessun messaggio</i></p>
+  </div>
+
+  <input id="msg" placeholder="Scrivi messaggio">
+  <button onclick="send()">Invia</button>
+  <button class="back" onclick="goFeed()">Torna al feed</button>
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.screen').forEach(function(s) {
+    s.classList.remove('active');
+  });
+  document.getElementById(id).classList.add('active');
+}
+
+function goLogin() {
+  show('login');
+}
+
+function goFeed() {
+  show('feed');
+}
+
+function goChat() {
+  show('chat');
+}
+
+function report() {
+  alert('Contenuto segnalato. Grazie.');
+}
+
+function send() {
+  var input = document.getElementById('msg');
+  var text = input.value.trim();
+
+  if (text === '') return;
+
+  if (
+    text.toLowerCase().includes('compra') ||
+    text.toLowerCase().includes('offerta') ||
+    text.includes('http')
+  ) {
+    alert('Messaggio bloccato: spam');
+    return;
+  }
+
+  var box = document.getElementById('messages');
+
+  if (box.innerText.includes('Nessun messaggio')) {
+    box.innerHTML = '';
+  }
+
+  box.innerHTML += '<p><b>Tu:</b> ' + text + '</p>';
+  input.value = '';
+}
+</script>
+
+</body>
+</html>
